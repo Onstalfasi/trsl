@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Правила — Тренажёр навыков продаж</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* Полностью голубой фон */
+        body {
+            background-color: #005EB8;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Верхняя шапка для навигации */
+        .header {
+            background-color: #004C97;
+            color: white;
+            height: 70px;
+            padding: 0 50px;
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+        }
+
+        .nav {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 40px;
+        }
+
+        .nav-link {
+            color: rgba(255, 255, 255, 0.85);
+            text-decoration: none;
+            font-size: 16px;
+            transition: color 0.2s;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: white;
+            font-weight: 700;
+        }
+
+        /* Центрирование белой плашки */
+        .rules-wrapper {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 20px;
+        }
+
+        /* Белая плашка с голубым текстом */
+        .rules-card {
+            background-color: #FFFFFF;
+            color: #005EB8;
+            width: 100%;
+            max-width: 780px;
+            border-radius: 28px;
+            padding: 36px 40px;
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.2);
+            z-index: 2;
+        }
+
+        .rules-card h1 {
+            font-size: 30px;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 24px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .rules-section {
+            margin-bottom: 18px;
+        }
+
+        .rules-section h2 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .rules-section p, .rules-section li {
+            font-size: 15px;
+            line-height: 1.55;
+        }
+
+        .rules-section ul {
+            padding-left: 20px;
+        }
+
+        .rules-section li {
+            margin-bottom: 6px;
+        }
+
+        .dark-choice-box {
+            background-color: #F0F6FC;
+            border-left: 5px solid #005EB8;
+            border-radius: 12px;
+            padding: 14px 18px;
+            margin-top: 8px;
+        }
+
+        .back-btn {
+            display: block;
+            width: fit-content;
+            margin: 28px auto 0;
+            background-color: #005EB8;
+            color: #FFFFFF;
+            text-decoration: none;
+            border-radius: 50px;
+            padding: 14px 36px;
+            font-size: 16px;
+            font-weight: 700;
+            text-transform: uppercase;
+            transition: transform 0.15s, filter 0.15s;
+        }
+
+        .back-btn:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.08);
+            
+        }
+          .office-bg {
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: -210px; 
+            height: 80vh; 
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+
+          
+            -webkit-mask-image: linear-gradient(to bottom, transparent 45%, rgba(0, 0, 0, 0.5) 14%, black 28%);
+            mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.5) 14%, black 28%);
+        }
+
+            .office-bg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center bottom;
+            transform: scale(1.12); /* Слегка увеличиваем саму картинку */
+            transform-origin: center bottom;
+            display: block;
+             }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">СОВКОМБАНК</div>
+        <nav class="nav">
+            <a href="index.html" class="nav-link">Главная</a>
+            <a href="rules.html" class="nav-link active">Правила</a>
+            <a href="characters.html" class="nav-link">Персонажи</a>
+        </nav>
+    </header>
+
+    <main class="rules-wrapper">
+        <div class="rules-card">
+            <h1>Правила тренажёра</h1>
+
+            <div class="rules-section">
+                <h2>1. Цель игры</h2>
+                <p>Вы выступаете в роли менеджера Совкомбанка и ведёте диалог с клиентом. Ваша задача — грамотно отрабатывать возражения, доносить выгоду продуктов и снизить шкалу сопротивления клиента (СП) до <b>0%</b>, чтобы закрыть сделку.</p>
+            </div>
+
+            <div class="rules-section">
+                <h2>2. Шкала сопротивления клиента (СП)</h2>
+                <ul>
+                    <li><b>Начальное СП</b> зависит от типа клиента: Лояльный (30%), Нейтральный (50%), Скептик (70%), Враждебный (80–90%).</li>
+                    <li><b>СП = 0%</b> — Победа! Клиент согласился, сделка закрыта.</li>
+                    <li><b>СП &lt; 20%</b> — Идеальная продажа с начислением бонусных очков.</li>
+                    <li><b>СП = 100%</b> — Поражение. Клиент отказался от предложения и ушёл.</li>
+                </ul>
+            </div>
+
+            <div class="rules-section">
+                <h2>3. Влияние ваших ответов на СП</h2>
+                <ul>
+                    <li><b>Отличный ответ:</b> −20% к сопротивлению</li>
+                    <li><b>Хороший ответ:</b> −10% к сопротивлению</li>
+                    <li><b>Нейтральный ответ:</b> 0% (ситуация не меняется)</li>
+                    <li><b>Плохой ответ:</b> +10% к сопротивлению</li>
+                    <li><b>Грубая ошибка (давление на клиента):</b> +25% к сопротивлению</li>
+                </ul>
+            </div>
+
+            <div class="rules-section">
+                <h2>4. Осторожно: «Тёмный выбор» ⚠️</h2>
+                <div class="dark-choice-box">
+                    <p>В начале и в конце диалога может появиться вариант подключить услугу без ведома клиента или задним числом (помечен значком ⚠️). <b>Использование «тёмного выбора» всегда приводит к мгновенному проигрышу</b>: мисейлинг и фрод недопустимы, приводят к жалобе в ЦБ, штрафам для банка и увольнению сотрудника.</p>
+                </div>
+            </div>
+
+            <a href="index.html" class="back-btn">Вернуться в главное меню</a>
+        </div>
+    </main>
+       <div class="office-bg">
+                <img src="training of sales - KARTINKI/Characters/Background/Back1.png" alt="Фон офиса">
+                
+            </div>
+</body>
+</html>

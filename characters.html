@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Персонажи — Тренажёр навыков</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #005EB8;
+            color: #1a2634;
+            min-height: 100vh;
+            padding-bottom: 48px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 40px;
+            color: #ffffff;
+        }
+
+        .brand {
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            font-size: 16px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+        }
+
+        .nav-links a {
+            color: rgba(255, 255, 255, 0.85);
+            text-decoration: none;
+            font-size: 15px;
+            padding-bottom: 4px;
+            border-bottom: 2px solid transparent;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #ffffff;
+            border-bottom-color: #ffffff;
+        }
+
+        .container {
+            max-width: 1060px;
+            margin: 16px auto 0;
+            padding: 0 20px;
+        }
+
+        .page-title {
+            text-align: center;
+            color: #ffffff;
+            font-size: 28px;
+            margin-bottom: 24px;
+            letter-spacing: 0.03em;
+        }
+
+        .char-selector {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 14px;
+            margin-bottom: 24px;
+        }
+
+        .char-tab {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.16);
+            color: #ffffff;
+            border: 2px solid rgba(255, 255, 255, 0.35);
+            border-radius: 999px;
+            padding: 8px 18px 8px 8px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 600;
+            transition: background 0.2s, border-color 0.2s, transform 0.15s;
+        }
+
+        .char-tab:hover {
+            background: rgba(255, 255, 255, 0.28);
+            transform: translateY(-2px);
+        }
+
+        .char-tab.active {
+            background: #ffffff;
+            color: #005EB8;
+            border-color: #ffffff;
+        }
+
+        .char-tab img {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: top center;
+            background: #e6eef8;
+        }
+
+        .profile-card {
+            background-color: #ffffff;
+            opacity: 1;
+            border-radius: 22px;
+            padding: 32px;
+            box-shadow: 0 14px 36px rgba(0, 24, 58, 0.28);
+        }
+
+        .profile-top {
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            gap: 28px;
+            align-items: start;
+            padding-bottom: 28px;
+            border-bottom: 1px solid #e3ebf5;
+        }
+
+        .featured-box {
+            background: #f2f6fc;
+            border-radius: 16px;
+            padding: 16px;
+            text-align: center;
+        }
+
+        .featured-box img {
+            width: 100%;
+            max-height: 280px;
+            object-fit: contain;
+            display: block;
+            margin: 0 auto 10px;
+        }
+
+        .featured-caption {
+            font-size: 14px;
+            color: #4a607a;
+            font-weight: 600;
+        }
+
+        .char-name {
+            font-size: 26px;
+            color: #005EB8;
+            margin-bottom: 6px;
+        }
+
+        .char-role {
+            display: inline-block;
+            background: #e8f1fc;
+            color: #005EB8;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 5px 12px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+        }
+
+        .char-bio {
+            font-size: 15px;
+            line-height: 1.6;
+            color: #263545;
+            margin-bottom: 16px;
+        }
+
+        .char-tips {
+            background: #f7faff;
+            border-left: 4px solid #005EB8;
+            padding: 12px 16px;
+            border-radius: 0 10px 10px 0;
+            font-size: 14px;
+            line-height: 1.5;
+            color: #33475b;
+        }
+
+        .emotions-section {
+            margin-top: 26px;
+        }
+
+        .emotions-title {
+            font-size: 18px;
+            color: #1a2634;
+            margin-bottom: 16px;
+        }
+
+        .emotions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+            gap: 14px;
+        }
+
+        .emotion-item {
+            background: #f6f9fd;
+            border: 2px solid #e1ebf7;
+            border-radius: 14px;
+            padding: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: border-color 0.2s, transform 0.15s;
+        }
+
+        .emotion-item:hover {
+            border-color: #005EB8;
+            transform: translateY(-2px);
+        }
+
+        .emotion-item.selected {
+            border-color: #005EB8;
+            background: #ebf3fe;
+        }
+
+        .emotion-item img {
+            width: 100%;
+            height: 130px;
+            object-fit: contain;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .emotion-label {
+            font-size: 13px;
+            font-weight: 600;
+            color: #243447;
+        }
+
+        @media (max-width: 760px) {
+            .profile-top {
+                grid-template-columns: 1fr;
+            }
+            .topbar {
+                padding: 14px 20px;
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="topbar">
+        <div class="brand">СОВКОМБАНК</div>
+        <nav class="nav-links">
+            <a href="index.html">Главная</a>
+            <a href="rules.html">Правила</a>
+            <a href="characters.html" class="active">Персонажи</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <h1 class="page-title">ГАЛЕРЕЯ ПЕРСОНАЖЕЙ</h1>
+
+        <div class="char-selector" id="charSelector"></div>
+
+        <section class="profile-card" id="profileCard"></section>
+    </main>
+
+    <script>
+        const BASE_PATH = "training of sales - KARTINKI/Characters";
+
+        const CHARACTERS = [
+            {
+                id: "alexander",
+                name: "Александр Петрович",
+                role: "Клиент • Старший возраст",
+                bio: "Осторожный и основательный клиент. Ценит понятные объяснения без сложных банковских терминов, не любит спешку и давление.",
+                tip: "Говори спокойно, раскладывай условия по полочкам и проверяй, всё ли понятно.",
+                folder: "Alexander_Petrovich_72yo",
+                emotions: [
+                    { code: "Alexander_Petrovitch_baza", label: "Базовая" },
+                    { code: "Alexander_PetrovitchH", label: "Довольный" },
+                    { code: "Alexander_PetrovitchN", label: "Нейтральный" },
+                    { code: "Alexander_PetrovitchS", label: "Понимает что ты врёшь))" },
+                    { code: "Alexander_PetrovitchVERYZ", label: "Сильно недоволен" },
+                    { code: "Alexander_PetrovitchZ", label: "Злой" }
+                ]
+            },
+            {
+                id: "dmitry",
+                name: "Дмитрий Волков",
+                role: "Клиент • Деловой стиль",
+                bio: "Собранный и прагматичный клиент. Смотрит на выгоду, цифры и скорость решения вопроса, быстро замечает воду.",
+                tip: "Сразу называй ключевые условия и выгоду, без долгих вступлений.",
+                folder: "Dmitry_Volkov",
+                emotions: [
+                    { code: "Dmitry_VolkovA", label: "Внимательно слушает" },
+                    { code: "Dmitry_VolkovH", label: "Довольный" },
+                    { code: "Dmitry_VolkovN", label: "Нейтральный" },
+                    { code: "Dmitry_VolkovS", label: "Понимает что ты врёшь))" },
+                    { code: "Dmitry_VolkovZ", label: "Раздражённый" }
+                ]
+            },
+           {
+                id: "irina",
+                name: "Ирина Соколова",
+                role: "Клиент • Требовательный собеседник",
+                bio: "Уверенная и внимательная к деталям. Быстро считывает неуверенность менеджера и задаёт прямые вопросы.",
+                tip: "Отвечай чётко по делу и не уходи от прямых вопросов о комиссиях и условиях.",
+                folder: "Irina_Sokolova",
+                emotions: [
+                    { code: "Irina_SokolovaH", label: "Довольная" },
+                    { code: "Irina_SokolovaN", label: "Нейтральная" },
+                    { code: "Irina_SokolovaR", label: "Понимает что ты врёшь))" },
+                    { code: "Irina_SokolovaS", label: "Скептичная" }
+                ]
+            },
+            {
+                id: "lesha",
+                name: "Лёша Петров (35 лет)",
+                role: "Клиент • Эмоциональный и живой",
+                bio: "Живо реагирует на ситуацию: может удивиться, засомневаться или обрадоваться, если предложение действительно подходит под его задачи.",
+                tip: "Поддерживай живой диалог, помогай выбрать понятный вариант и снимай сомнения.",
+                folder: "Lesha_Petrov_35yo",
+                emotions: [
+                    { code: "Lesha_Petrov_baza", label: "Базовая" },
+                    { code: "Lesha_PetrovA", label: "Удивлённый" },
+                    { code: "Lesha_PetrovG", label: "Расстроенный" },
+                    { code: "Lesha_PetrovH", label: "Радостный" },
+                    { code: "Lesha_PetrovS", label: "Скептический" },
+                    { code: "Lesha_PetrovT", label: "Напряжённый" }
+                ]
+            },
+            {
+                id: "olga",
+                name: "Ольга Смирнова",
+                role: "Клиент • Вдумчивый подход",
+                bio: "Прислушивается к аргументам, но сначала присматривается к тону общения и надёжности предложения.",
+                tip: "Будь вежлив, аргументируй выгоду мягко и без нажима.",
+                folder: "Olga_Smirnova",
+                emotions: [
+                    { code: "Olga_SmirnovaN", label: "Нейтральная" },
+                    { code: "Olga_SmirnovaH", label: "Довольная" },
+                    { code: "Olga_SmirnovaNH", label:"Сдерживается" },
+                    { code: "Olga_SmirnovaS", label: "Понимает что ты врёшь))" },
+                    { code: "Olga_SmirnovaG", label: "Расстроенная" }
+                ]
+            }
+        ];
+
+        let activeCharId = CHARACTERS[0].id;
+        let activeEmotionIndex = 0;
+
+        function getImgSrc(char, code) {
+            return `${BASE_PATH}/${char.folder}/${code}.png`;
+        }
+
+        function renderSelector() {
+            const selector = document.getElementById("charSelector");
+            selector.innerHTML = CHARACTERS.map((char) => {
+                const isActive = char.id === activeCharId;
+                const thumbSrc = getImgSrc(char, char.emotions[0].code);
+                return `
+                    <button
+                        type="button"
+                        class="char-tab ${isActive ? "active" : ""}"
+                        onclick="selectCharacter('${char.id}')"
+                    >
+                        <img src="${thumbSrc}" alt="${char.name}" onerror="this.style.display='none'">
+                        <span>${char.name}</span>
+                    </button>
+                `;
+            }).join("");
+        }
+
+        function renderProfile() {
+            const char = CHARACTERS.find((c) => c.id === activeCharId) || CHARACTERS[0];
+            const emotion = char.emotions[activeEmotionIndex] || char.emotions[0];
+            const card = document.getElementById("profileCard");
+
+            card.innerHTML = `
+                <div class="profile-top">
+                    <div class="featured-box">
+                        <img
+                            src="${getImgSrc(char, emotion.code)}"
+                            alt="${char.name} — ${emotion.label}"
+                            onerror="this.style.opacity='0.25'"
+                        >
+                        <div class="featured-caption">${emotion.label}</div>
+                    </div>
+
+                    <div>
+                        <h2 class="char-name">${char.name}</h2>
+                        <div class="char-role">${char.role}</div>
+                        <p class="char-bio">${char.bio}</p>
+                        <div class="char-tips"><strong>Подсказка менеджера:</strong> ${char.tip}</div>
+                    </div>
+                </div>
+
+                <div class="emotions-section">
+                    <h3 class="emotions-title">Эмоции персонажа (${char.emotions.length}) — нажми, чтобы посмотреть крупнее</h3>
+                    <div class="emotions-grid">
+                        ${char.emotions.map((em, idx) => `
+                            <div
+                                class="emotion-item ${idx === activeEmotionIndex ? "selected" : ""}"
+                                onclick="selectEmotion(${idx})"
+                            >
+                                <img
+                                    src="${getImgSrc(char, em.code)}"
+                                    alt="${em.label}"
+                                    onerror="this.style.opacity='0.25'"
+                                >
+                                <div class="emotion-label">${em.label}</div>
+                            </div>
+                        `).join("")}
+                    </div>
+                </div>
+            `;
+        }
+
+        function selectCharacter(id) {
+            activeCharId = id;
+            activeEmotionIndex = 0;
+            renderSelector();
+            renderProfile();
+        }
+
+        function selectEmotion(index) {
+            activeEmotionIndex = index;
+            renderProfile();
+        }
+
+        renderSelector();
+        renderProfile();
+    </script>
+</body>
+</html>

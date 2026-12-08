@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Моя статистика — Тренажёр навыков продаж</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body {
+            background: linear-gradient(350deg, #005EB8 0%, #F7EFF5 55%, #E34227 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+        .bg-aaa {
+            position: fixed;
+            inset: 0;
+            background: url("AAA") center / cover no-repeat;
+            opacity: 0.16;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .header {
+            background-color: #005EB8;
+            color: #fff;
+            height: 70px;
+            padding: 0 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+            z-index: 2;
+        }
+        .logo { font-size: 20px; font-weight: 800; }
+        .nav { display: flex; gap: 28px; }
+        .nav a { color: rgba(255,255,255,0.88); text-decoration: none; font-size: 15px; }
+        .nav a.active, .nav a:hover { color: #fff; font-weight: 700; }
+        .wrap {
+            position: relative;
+            z-index: 2;
+            max-width: 920px;
+            width: 100%;
+            margin: 32px auto;
+            padding: 0 20px;
+        }
+        .card {
+            background: rgba(255,255,255,0.96);
+            border-radius: 24px;
+            padding: 28px 32px;
+            box-shadow: 0 14px 32px rgba(0, 42, 92, 0.16);
+        }
+        h1 { color: #005EB8; font-size: 26px; margin-bottom: 20px; text-align: center; }
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+            margin-bottom: 22px;
+        }
+        .metric {
+            background: #f3f8fe;
+            border: 1px solid #cce0f5;
+            border-radius: 14px;
+            padding: 14px;
+            text-align: center;
+        }
+        .metric-val { font-size: 24px; font-weight: 800; color: #005EB8; }
+        .metric-lbl { font-size: 13px; color: #334e68; margin-top: 4px; }
+        .reset-btn {
+            display: block;
+            margin: 0 auto 20px;
+            background: #005EB8;
+            color: #fff;
+            border: none;
+            border-radius: 999px;
+            padding: 10px 24px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .history-item {
+            border-bottom: 1px solid #e2e8f0;
+            padding: 10px 4px;
+            font-size: 14px;
+            color: #1e293b;
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-aaa" data-bg-placeholder="AAA"></div>
+    <header class="header">
+        <div class="logo">СОВКОМБАНК</div>
+        <nav class="nav">
+            <a href="index.html">Главная</a>
+            <a href="rules.html">Правила</a>
+            <a href="characters.html">Персонажи</a>
+            <a href="stats.html" class="active">Статистика</a>
+            <a href="achievements.html">Достижения</a>
+        </nav>
+    </header>
+
+    <main class="wrap">
+        <div class="card">
+            <h1>Моя статистика</h1>
+            <div class="metrics" id="metricsBox"></div>
+            <button type="button" class="reset-btn" id="resetBtn">Сбросить статистику</button>
+            <div id="historyBox"></div>
+        </div>
+    </main>
+
+    <script src="stats.js"></script>
+    <script>
+        function renderStatsPage() {
+            const s = loadStats();
+            document.getElementById("metricsBox").innerHTML = `
+                <div class="metric"><div class="metric-val">${s.totalGames}</div><div class="metric-lbl">Всего партий</div></div>
+                <div class="metric"><div class="metric-val">${s.wins}</div><div class="metric-lbl">Побед</div></div>
+                <div class="metric"><div class="metric-val">${s.losses}</div><div class="metric-lbl">Поражений</div></div>
+                <div class="metric"><div class="metric-val">${s.unlockedAchievements.length} </div><div class="metric-lbl">Достижений</div></div>
+            `;
+            const hBox = document.getElementById("historyBox");
+            if (!s.history.length) {
+                hBox.innerHTML = '<div class="history-item">История партий пока пуста.</div>';
+            } else {
+                hBox.innerHTML = s.history.map((item) =>
+                    `<div class="history-item"><b>${item.client}</b> (${item.diff}) — ${item.result}, СП: ${item.finalSP}%, сумма: ${item.sum} · <span>${item.date}</span></div>`
+                ).join("");
+            }
+        }
+
+        document.getElementById("resetBtn").addEventListener("click", () => {
+            resetStats();
+            renderStatsPage();
+        });
+
+        renderStatsPage();
+    </script>
+</body>
+</html>

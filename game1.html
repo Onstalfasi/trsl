@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Совкомбанк — Товарное кредитование</title>
+    <link rel="stylesheet" href="game1.css">
+</head>
+<body>
+    <header class="topbar">
+        <div class="brand">СОВКОМБАНК</div>
+        <nav class="nav-links">
+            <a href="index.html">Главная</a>
+            <a href="rules.html">Правила</a>
+            <a href="characters.html">Персонажи</a>
+            <a href="game1.html" class="active">Игра</a>
+        </nav>
+    </header>
+
+    <main class="stage">
+        <section class="setup-panel" id="setupPanel">
+            <h1 class="setup-title">Товарное кредитование</h1>
+            <p class="setup-subtitle">
+                Выберите сложность клиента. На каждый ответ — 30 секунд; меньше 10 секунд — клиент раздражается.
+                Следите за шкалой СП (сопротивления) и избегайте ФРОДА и МИСЕЙЛИНГА.
+            </p>
+
+            <div class="group-label">Уровень сложности</div>
+            <div class="difficulty-grid" id="difficultyOptions">
+                <button type="button" class="diff-btn" data-diff="easy">Лёгкий! Лёша Петров</button>
+                <button type="button" class="diff-btn" data-diff="medium_olga">Средний! Ольга Смирнова</button>
+                <button type="button" class="diff-btn" data-diff="medium_dmitry">Средний+! Дмитрий Волков 42 года</button>
+                <button type="button" class="diff-btn" data-diff="hard">Сложный! Ирина Соколова 28 лет</button>
+                <button type="button" class="diff-btn" data-diff="max">Максимальная сложность! Александр Петрович</button>
+            </div>
+
+            <button type="button" class="start-btn" id="startGameBtn" disabled>Начать диалог</button>
+        </section>
+
+        <section class="vn-screen hidden" id="gamePanel">
+            <div class="vn-hud-top">
+                <div class="hud-pill" id="dealSummary"></div>
+                <div class="timer-pill" id="timerPill">30 сек</div>
+                <button type="button" class="hud-btn" id="backToSetupBtn">Сменить сложность</button>
+            </div>
+
+            <div class="vn-sp-bar">
+                <div class="sp-meta">
+                    <span>СП (Сопротивление): <strong id="spValue">0%</strong></span>
+                    <span id="reactionLabel">Реакция: ожидание</span>
+                </div>
+                <div class="sp-track">
+                    <div class="sp-fill" id="spBar"></div>
+                </div>
+            </div>
+
+            <div class="vn-main-area">
+                <div class="char-side left-side">
+                    <img class="char-img" id="ourPortrait" src="" alt="Кредитный специалист">
+                    <div class="char-tag" id="ourLabel">Кредитный специалист</div>
+                </div>
+
+                <div class="center-choices">
+                    <div class="choices-title">Выберите ваш ответ</div>
+                    <div class="answers-list" id="answersBox"></div>
+                    <div class="feedback-note" id="feedbackNote"></div>
+                </div>
+
+                <div class="char-side right-side">
+                    <img class="char-img" id="charPortrait" src="" alt="Клиент">
+                    <div class="char-tag" id="charMeta">Клиент</div>
+                </div>
+            </div>
+
+            <div class="dialogue-bottom">
+                <div class="speaker-line" id="speakerName">Клиент</div>
+                <div class="replica-text" id="replicaBox"></div>
+            </div>
+        </section>
+    </main>
+
+    <div class="lose-screen" id="loseScreen">
+        <div class="lose-title" id="loseTitle">вы проиграли</div>
+        <div class="lose-type" id="loseType"></div>
+        <div class="lose-actions">
+            <button type="button" class="lose-btn" id="restartAfterLoseBtn">Начать заново</button>
+            <button type="button" class="lose-btn" id="chooseDiffAfterLoseBtn">Выбрать сложность</button>
+        </div>
+    </div>
+    
+    <script src="stats.js"></script>
+    <script src="game1.js"></script>
+</body>
+</html>

@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Совкомбанк — Тренажёр навыков продаж</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(350deg, #005EB8 0%, #F7EFF5 50%, #E34227 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        .header {
+            background-color: #005EB8;
+            color: white;
+            height: 70px;
+            padding: 0 50px;
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+        }
+
+        .nav {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 40px;
+        }
+
+        .nav-link {
+            color: rgba(255, 255, 255, 0.85);
+            text-decoration: none;
+            font-size: 16px;
+            transition: color 0.2s;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: white;
+            font-weight: 700;
+        }
+
+      
+        .main-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 50px;
+            padding-bottom: 40px;
+            position: relative;
+        }
+
+        .title-block {
+            text-align: center;
+            margin-bottom: 40px;
+            z-index: 2;
+        }
+
+        .title-block h1 {
+            color: #005eb8;
+            font-size: 40px;
+            font-weight: 800;
+            margin-bottom: 10px;
+            letter-spacing: 0.5px;
+        }
+
+        .title-block p {
+            color: #222222;
+            font-size: 18px;
+        }
+
+       
+        .content-area {
+            width: 100%;
+            max-width: 1200px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .menu-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            width: 340px;
+            z-index: 2;
+        }
+
+        .btn {
+            border: none;
+            border-radius: 50px;
+            padding: 16px 24px;
+            font-size: 16px;
+            font-weight: 700;
+            color: white;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: transform 0.15s, filter 0.15s;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.06);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn-primary {
+            background-color: rgba(0, 94, 184, 0.70);
+        }
+
+        .btn-danger {
+            background-color: rgba(227, 66, 39, 0.70);
+        }
+
+        .btn-secondary {
+            background-color: rgba(101, 166, 220, 0.70);
+        }
+
+      
+        .character-box {
+            position: fixed;
+            bottom: 0;
+            left: -3%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .character-box img {
+            height: 750px;
+            max-height: 78vh;
+            width: auto;
+            object-fit: contain;
+            display: block;
+        }
+            .office-bg {
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: -210px; 
+            height: 80vh; 
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+
+          
+            -webkit-mask-image: linear-gradient(to bottom, transparent 45%, rgba(0, 0, 0, 0.5) 14%, black 28%);
+            mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.5) 14%, black 28%);
+        }
+
+        .office-bg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center bottom;
+            transform: scale(1.12); /* Слегка увеличиваем саму картинку */
+            transform-origin: center bottom;
+            display: block;
+             }
+
+             .character-irina {
+                position: fixed;
+                bottom: -20px;      
+                left: 14%;      
+                z-index: 2;      
+                pointer-events: none;
+            }
+
+            .character-irina img {
+                height: 550px;   
+                max-height: 65vh;
+                width: auto;
+                display: block;
+            }
+
+            .character-dmitry {
+                position: fixed;
+                bottom: -20px;
+                right: 10%;
+                z-index: 1;  
+                pointer-events: none;
+                
+            }
+               .character-dmitry img {
+                height: 800px;   
+                max-height: 70vh;
+                width: auto;
+                display: block;
+            }
+
+            .character-bankir {
+                position: fixed;
+                bottom: -20px;
+                right: -10%;
+                z-index: 2;
+                cursor: pointer;
+            }
+            .character-bankir img {
+                height: 800px;   
+                max-height: 90vh;
+                width: auto;
+                display: block;
+            }
+            .character-bankir .img-hover {
+             display: none;
+            }
+            .character-bankir:hover .img-default {
+            display: none;
+            }
+            .character-bankir:hover .img-hover {
+            display: block;
+            }   
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="logo">СОВКОМБАНК</div>
+        <nav class="nav">
+            <a href="index.html" class="nav-link active">Главная</a>
+            <a href="rules.html" class="nav-link">Правила</a>
+            <a href="characters.html" class="nav-link">Персонажи</a>
+            
+        </nav>
+    </header>
+
+    <main class="main-container">
+        <div class="title-block">
+            <h1>ТРЕНАЖЁР НАВЫКОВ ПРОДАЖ</h1>
+            <p>Развитие навыков продаж и отработки возражений</p>
+        </div>
+
+        <div class="content-area">
+            <div class="character-box">
+                <img
+                    src="training of sales - KARTINKI/Characters/Alexander_Petrovich_72yo/Alexander_Petrovitch_baza.png"
+                    alt="Персонаж на заставке"
+                    onerror="this.style.display='none'"
+                >
+         </div>
+
+
+           <div class="character-irina">
+                <img
+                    src="training of sales - KARTINKI/Characters/Irina_Sokolova/Irina_SokolovaN.png"
+                    alt="Ирина"
+                    onerror="this.style.display='none'"
+                >
+            </div>
+
+
+            <div class="character-dmitry">
+                    <img
+                        src="training of sales - KARTINKI/Characters/Dmitry_Volkov/Dmitry_VolkovN.png"
+                        alt="Димас"
+                        onerror="this.style.display='none'"
+                >
+            </div>
+
+            <div class="character-bankir">
+                    <img
+                        src="training of sales - KARTINKI/Characters/OUR_CHAR/norm.png"
+                        alt="Банкир"
+                        onerror="this.style.display='none'"
+                        class="img-default"
+                        >
+                    <img 
+                        src="training of sales - KARTINKI/Characters/OUR_CHAR/muhehe.png"
+                        alt="Банкир-демон"
+                        onerror="this.style.display='none'"
+                        class="img-hover"
+                        >
+            </div>
+
+            <div class="office-bg">
+                <img src="training of sales - KARTINKI/Characters/Background/Back1.png" alt="Фон офиса">
+            </div>
+
+     
+            <div class="menu-buttons">
+                <button class="btn btn-primary" onclick="location.href='game1.html'">НАЧАТЬ ИГРУ</button>
+                <button class="btn btn-danger" onclick="location.href='rules.html'">ПРАВИЛА</button>
+                <button class="btn btn-secondary" onclick ="location.href = 'characters.html'" > ГАЛЛЕРЕЯ ПЕРСОНАЖЕЙ</button>
+                <button class="btn btn-secondary" onclick="location.href='stats.html'">МОЯ СТАТИСТИКА</button>
+                <button class="btn btn-secondary" onclick="location.href='achievements.html'">ДОСТИЖЕНИЯ</button>
+            </div>
+        </div>
+    </main>
+
+</body>
+</html>
